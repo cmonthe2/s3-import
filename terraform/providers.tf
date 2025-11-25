@@ -4,7 +4,7 @@ terraform {
 
   backend "s3" {
     bucket         = "tfstate-cif0ip"
-    key            = "cmonthe2/repo/terraform.tfstate"
+    key            = "cmonthe2/s3-repo/terraform.tfstate"
     region         = "us-east-1"
     dynamodb_table = "tf-locks"
     encrypt        = true
@@ -20,9 +20,4 @@ terraform {
 
 provider "aws" {
   region = "us-east-1"
-  default_tags {
-    tags = {
-      ManagedBy = "Terraform"
-    }
-}
 }
